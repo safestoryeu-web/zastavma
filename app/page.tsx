@@ -185,10 +185,10 @@ export default function HomePage() {
                 </figure>
                 <figure>
                   <Image
-                    src="/images/trucks/cabin-interior.jpg"
-                    alt="Interiér kabíny ťahača"
-                    width={2000}
-                    height={2666}
+                    src="/images/trucks/man-front.jpg"
+                    alt="MAN TGX – pohľad spredu"
+                    width={2250}
+                    height={3000}
                     sizes="(max-width: 900px) 100vw, 50vw"
                   />
                 </figure>
