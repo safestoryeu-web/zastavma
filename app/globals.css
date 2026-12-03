@@ -294,8 +294,10 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  /* Keep roof fairing logo + as much of the plate as fits */
+  object-position: center top;
   transform: scale(1.04);
+  transform-origin: center top;
   animation: hero-zoom 8s var(--ease) both;
 }
 
@@ -788,7 +790,7 @@ button {
 
 @media (max-width: 640px) {
   .hero__media img {
-    object-position: 58% 38%;
+    object-position: center top;
   }
 
   .hero__content {
