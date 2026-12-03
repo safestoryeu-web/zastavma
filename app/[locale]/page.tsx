@@ -1,79 +1,34 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import ContactForm from './components/ContactForm'
-import SiteHeader from './components/SiteHeader'
+import { notFound } from 'next/navigation'
+import ContactForm from '../components/ContactForm'
+import SiteHeader from '../components/SiteHeader'
+import { getDictionary } from '../../lib/i18n/dictionaries'
+import { isLocale, localePath, type Locale } from '../../lib/i18n/config'
 
-const services = [
-  {
-    title: 'Ťahanie návesov – Mega aj Standard',
-    text: 'Vďaka nízkej svetlej výške podvozka (Mega / Low-deck) a výškovo nastaviteľnej točni sme plne flexibilní pre ťahanie veľkoobjemových Mega návesov (3 m) aj štandardných návesov.',
-  },
-  {
-    title: 'Ťahanie prívesov',
-    text: 'Vozidlo je vybavené zadným spájacím zariadením (ťažným závesom) na prepravu a preťahovanie prívesov.',
-  },
-  {
-    title: 'Medzinárodná a vnútroštátna doprava',
-    text: 'Spoľahlivá preprava paletového tovaru, zvitkov a priemyselných zásielok (FTL / dokládky) s online GPS sledovaním a presným dodržiavaním termínov.',
-  },
-]
+export default function HomePage({
+  params,
+}: {
+  params: { locale: string }
+}) {
+  if (!isLocale(params.locale)) {
+    notFound()
+  }
 
-const fleet = [
-  {
-    label: 'Ťahač',
-    value:
-      'MAN TGX 18.520 Mega (Low-deck), Euro 6e, 382 kW / 520 k, automatizovaná 14-stupňová prevodovka MAN TipMatic 14',
-  },
-  {
-    label: 'Spájacie zariadenia',
-    value:
-      'Výškovo nastaviteľná točňa (kompatibilita pre Mega aj Standard návesy) a zadný ťažný záves',
-  },
-  {
-    label: 'Telematika a GPS',
-    value: 'Nepretržitý online monitoring polohy a správa vozidla cez systém MAN RIO',
-  },
-  {
-    label: 'Mýtny systém',
-    value: 'Európska palubná jednotka Eurowag EVA pre plynulé prejazdy v rámci EÚ',
-  },
-  {
-    label: 'Poistenie',
-    value:
-      'PZP, havarijné poistenie a poistenie zodpovednosti cestného dopravcu (CMR)',
-  },
-]
+  const locale = params.locale as Locale
+  const dict = getDictionary(locale)
+  const rulesHref = localePath(locale, '/prepravny-poriadok')
 
-const pillars = [
-  {
-    title: 'Praktický tréning a post-autoškolový výcvik',
-    text: 'Zdokonaľovacie a kondičné jazdy pre vodičov osobných automobilov, dodávok aj nákladných vozidiel. Zameriavame sa na defenzívnu jazdu, úspornú prevádzku (eco-driving), zvládanie krízových situácií a bezpečné cúvanie či manévrovanie v stiesnených podmienkach.',
-  },
-  {
-    title: 'Gurtňovanie, AETR a tachografy v praxi',
-    text: 'Odborné školenia a konzultácie zo skutočnej dopravnej praxe – pravidlá správneho upevňovania a rozloženia nákladu, dodržiavanie sociálnej legislatívy (Nariadenie 561/2006 / AETR, časy jazdy a odpočinku) a efektívne plánovanie trás.',
-  },
-  {
-    title: 'Asistenčná a komunikačná podpora v teréne',
-    text: 'Konzultačná a komunikačná asistencia pre vodičov na cestách v SR aj v zahraničí – pomoc pri riešení prevádzkových situácií na nakládkach, vykládkach a parkoviskách v EÚ.',
-  },
-  {
-    title: 'Vzdelávací obsah z reálnej premávky',
-    text: 'Tvorba inštruktážnych a analytických videozáznamov so zameraním na bezpečnosť, prevenciu nehôd a osvetu v cestnej doprave.',
-  },
-]
-
-export default function HomePage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader locale={locale} dict={dict.nav} />
 
       <main id="top">
-        <section className="hero" aria-label="Úvod">
+        <section className="hero" aria-label={dict.hero.ariaLabel}>
           <div className="hero__media">
             <Image
               src="/images/trucks/man-front-hero.jpg"
-              alt="Biely ťahač MAN TGX – pohľad spredu"
+              alt={dict.hero.imageAlt}
               fill
               priority
               sizes="100vw"
@@ -85,43 +40,30 @@ export default function HomePage() {
               <span>JA VÁS</span>
               <span>NAUČÍM</span>
             </h1>
-            <p className="hero__lead">
-              Spoľahlivá medzinárodná a vnútroštátna kamiónová doprava. Reálne
-              skúsenosti z európskych ciest odovzdávame ďalej – tréningom,
-              školením a podporou vodičov.
-            </p>
+            <p className="hero__lead">{dict.hero.lead}</p>
             <div className="hero__actions">
               <a className="btn btn-primary" href="#kontakt">
-                Objednať prepravu
+                {dict.hero.ctaFreight}
               </a>
               <a className="btn btn-ghost" href="#vzdelavanie">
-                Školenie
+                {dict.hero.ctaTraining}
               </a>
             </div>
           </div>
         </section>
 
-        <section className="intro" aria-label="Predstavenie dopravy">
+        <section className="intro" aria-label={dict.intro.ariaLabel}>
           <div className="container intro__grid">
             <div>
-              <span className="section-label">Doprava</span>
-              <div className="intro__modes" aria-label="Typy súprav">
+              <span className="section-label">{dict.intro.label}</span>
+              <div className="intro__modes" aria-label="Mega / Standard">
                 <span>Mega</span>
                 <span>Standard</span>
-                <span>Prívesy</span>
+                <span>{dict.intro.modeTrailers}</span>
               </div>
-              <h2 className="section-title">
-                Univerzálna nákladná cestná doprava
-              </h2>
+              <h2 className="section-title">{dict.intro.title}</h2>
             </div>
-            <p>
-              Zabezpečujeme celovozové prepravy (FTL), dokládky a profesionálne
-              ťahanie návesov aj prívesov pre špedície a výrobných partnerov v
-              rámci SR a celej EÚ. K dispozícii máme moderný Mega ťahač MAN TGX
-              18.520 Euro 6e s výškovo nastaviteľnou točňou a zadným ťažným
-              zariadením – bez obmedzenia zapriahneme Mega aj Standard návesy
-              či prívesy.
-            </p>
+            <p>{dict.intro.text}</p>
           </div>
         </section>
 
@@ -131,20 +73,15 @@ export default function HomePage() {
           aria-labelledby="sluzby-title"
         >
           <div className="container">
-            <span className="section-label">Ponuka</span>
+            <span className="section-label">{dict.services.label}</span>
             <h2 id="sluzby-title" className="section-title">
-              Dopravné služby
+              {dict.services.title}
             </h2>
-            <p className="section-lead">
-              Flexibilné ťahanie súprav a spoľahlivá preprava zásielok v SR aj
-              EÚ.
-            </p>
+            <p className="section-lead">{dict.services.lead}</p>
             <div className="services__list">
-              {services.map((service, index) => (
+              {dict.services.items.map((service, index) => (
                 <article className="service-row" key={service.title}>
-                  <span className="service-row__index">
-                    0{index + 1}
-                  </span>
+                  <span className="service-row__index">0{index + 1}</span>
                   <div>
                     <h3>{service.title}</h3>
                     <p>{service.text}</p>
@@ -161,20 +98,17 @@ export default function HomePage() {
           aria-labelledby="vozovy-park-title"
         >
           <div className="container">
-            <span className="section-label">Technika</span>
+            <span className="section-label">{dict.fleet.label}</span>
             <h2 id="vozovy-park-title" className="section-title">
-              Vozový park
+              {dict.fleet.title}
             </h2>
-            <p className="section-lead">
-              MAN TGX 18.520 Mega s výbavou pre európsku prax – od točne po
-              telematiku.
-            </p>
+            <p className="section-lead">{dict.fleet.lead}</p>
             <div className="fleet__layout">
               <div className="fleet__photos">
                 <figure>
                   <Image
                     src="/images/trucks/man-side-wide.jpg"
-                    alt="MAN TGX 18.520 – bočný pohľad na kabínu"
+                    alt={dict.fleet.photoSideAlt}
                     width={1800}
                     height={1200}
                     sizes="(max-width: 900px) 100vw, 50vw"
@@ -183,7 +117,7 @@ export default function HomePage() {
                 <figure>
                   <Image
                     src="/images/trucks/man-front.jpg"
-                    alt="MAN TGX – pohľad spredu"
+                    alt={dict.fleet.photoFrontAlt}
                     width={2250}
                     height={3000}
                     sizes="(max-width: 900px) 100vw, 50vw"
@@ -191,7 +125,7 @@ export default function HomePage() {
                 </figure>
               </div>
               <ul className="fleet__list">
-                {fleet.map((item) => (
+                {dict.fleet.items.map((item) => (
                   <li key={item.label}>
                     <strong>{item.label}</strong>
                     <span>{item.value}</span>
@@ -208,16 +142,13 @@ export default function HomePage() {
           aria-labelledby="vzdelavanie-title"
         >
           <div className="container">
-            <span className="section-label">Mentoring</span>
+            <span className="section-label">{dict.education.label}</span>
             <h2 id="vzdelavanie-title" className="section-title">
-              Vzdelávanie a mentoring vodičov
+              {dict.education.title}
             </h2>
-            <p className="section-lead">
-              Reálne know-how z európskej dopravy – od prvých kilometrov po
-              profesionálnu prax.
-            </p>
+            <p className="section-lead">{dict.education.lead}</p>
             <div className="pillars">
-              {pillars.map((pillar, index) => (
+              {dict.education.pillars.map((pillar, index) => (
                 <article className="pillar" key={pillar.title}>
                   <span className="pillar__num">0{index + 1}</span>
                   <h3>{pillar.title}</h3>
@@ -227,7 +158,7 @@ export default function HomePage() {
             </div>
             <div className="education__cta">
               <a className="btn btn-primary" href="#kontakt">
-                Mám záujem o školenie
+                {dict.education.cta}
               </a>
             </div>
           </div>
@@ -239,25 +170,22 @@ export default function HomePage() {
           aria-labelledby="poriadok-title"
         >
           <div className="container">
-            <span className="section-label">Dokumenty</span>
+            <span className="section-label">{dict.rules.label}</span>
             <h2 id="poriadok-title" className="section-title">
-              Prepravný poriadok
+              {dict.rules.title}
             </h2>
             <div className="rules__box">
-              <p>
-                Oficiálny prepravný poriadok spoločnosti JA VÁS NAUČÍM s. r. o.
-                je dostupný na stiahnutie vo formáte PDF.
-              </p>
+              <p>{dict.rules.text}</p>
               <a
                 className="btn btn-ghost"
                 href="/docs/prepravny-poriadok.pdf"
                 download
               >
-                Stiahnuť PDF
+                {dict.rules.download}
               </a>
               <span className="rules__note">
-                Viac informácií na stránke{' '}
-                <Link href="/prepravny-poriadok">/prepravny-poriadok</Link>.
+                {dict.rules.moreInfo}{' '}
+                <Link href={rulesHref}>{dict.rules.moreInfoLinkLabel}</Link>.
               </span>
             </div>
           </div>
@@ -269,33 +197,30 @@ export default function HomePage() {
           aria-labelledby="kontakt-title"
         >
           <div className="container">
-            <span className="section-label">Spojenie</span>
+            <span className="section-label">{dict.contact.label}</span>
             <h2 id="kontakt-title" className="section-title">
-              Kontakt
+              {dict.contact.title}
             </h2>
-            <p className="section-lead">
-              Napíšte dopyt na prepravu alebo školenie – obe oblasti riešime
-              rovnako radi.
-            </p>
+            <p className="section-lead">{dict.contact.lead}</p>
             <div className="contact__layout">
               <div>
                 <dl className="contact__meta">
                   <div>
-                    <dt>Firma</dt>
+                    <dt>{dict.contact.company}</dt>
                     <dd>JA VÁS NAUČÍM s. r. o.</dd>
                   </div>
                   <div>
-                    <dt>Konateľka</dt>
-                    <dd>Simona Haňova</dd>
+                    <dt>{dict.contact.director}</dt>
+                    <dd>{dict.contact.directorName}</dd>
                   </div>
                   <div>
-                    <dt>Telefón</dt>
+                    <dt>{dict.contact.phone}</dt>
                     <dd>
                       <a href="tel:+421948961793">+421 948 961 793</a>
                     </dd>
                   </div>
                   <div>
-                    <dt>E-mail</dt>
+                    <dt>{dict.contact.email}</dt>
                     <dd>
                       <a href="mailto:javasnaucim@gmail.com">
                         javasnaucim@gmail.com
@@ -303,24 +228,24 @@ export default function HomePage() {
                     </dd>
                   </div>
                   <div>
-                    <dt>Sídlo</dt>
+                    <dt>{dict.contact.address}</dt>
                     <dd>Sládkovičova 1965/7, 093 02 Hencovce</dd>
                   </div>
                   <div>
-                    <dt>IČO</dt>
+                    <dt>{dict.contact.ico}</dt>
                     <dd>57904499</dd>
                   </div>
                   <div>
-                    <dt>DIČ</dt>
+                    <dt>{dict.contact.dic}</dt>
                     <dd>2123402886</dd>
                   </div>
                   <div>
-                    <dt>IČ DPH</dt>
+                    <dt>{dict.contact.icDph}</dt>
                     <dd>SK2123402886</dd>
                   </div>
                 </dl>
               </div>
-              <ContactForm />
+              <ContactForm dict={dict.form} />
             </div>
           </div>
         </section>
@@ -337,7 +262,7 @@ export default function HomePage() {
             />
             <div>
               <strong>JA VÁS NAUČÍM s. r. o.</strong>
-              <span>JaVasNaucim · doprava a vzdelávanie</span>
+              <span>{dict.footer.tagline}</span>
             </div>
           </div>
           <p className="site-footer__legal">

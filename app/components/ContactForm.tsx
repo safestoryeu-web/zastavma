@@ -1,12 +1,17 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
+import type { Dictionary } from '../../lib/i18n/dictionaries'
 
 const COMPANY_EMAIL = 'javasnaucim@gmail.com'
 const PHONE_DISPLAY = '+421 948 961 793'
 const PHONE_HREF = 'tel:+421948961793'
 
-export default function ContactForm() {
+type Props = {
+  dict: Dictionary['form']
+}
+
+export default function ContactForm({ dict }: Props) {
   const [status, setStatus] = useState<'idle' | 'ready'>('idle')
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -17,14 +22,21 @@ export default function ContactForm() {
     const topic = String(data.get('topic') || '').trim()
     const message = String(data.get('message') || '').trim()
 
+    const topicLabel =
+      topic === 'preprava'
+        ? dict.topics.freight
+        : topic === 'skolenie'
+          ? dict.topics.training
+          : dict.topics.other
+
     const subject = encodeURIComponent(
-      `JaVasNaucim – ${topic || 'dopyt'} (${name || 'bez mena'})`
+      `JaVasNaucim – ${topicLabel || dict.mailSubject} (${name || dict.noName})`
     )
     const body = encodeURIComponent(
       [
-        `Meno: ${name || '—'}`,
-        `E-mail na odpoveď: ${email || '—'}`,
-        `Téma: ${topic || '—'}`,
+        `${dict.mailName}: ${name || '—'}`,
+        `${dict.mailReply}: ${email || '—'}`,
+        `${dict.mailTopic}: ${topicLabel || '—'}`,
         '',
         message || '—',
       ].join('\n')
@@ -37,45 +49,45 @@ export default function ContactForm() {
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
       <label>
-        Meno
+        {dict.name}
         <input name="name" type="text" autoComplete="name" required />
       </label>
       <label>
-        E-mail
+        {dict.email}
         <input name="email" type="email" autoComplete="email" required />
       </label>
       <label>
-        Téma
+        {dict.topic}
         <select name="topic" defaultValue="preprava" required>
-          <option value="preprava">Objednať prepravu</option>
-          <option value="skolenie">Školenie / konzultácia</option>
-          <option value="ine">Iné</option>
+          <option value="preprava">{dict.topics.freight}</option>
+          <option value="skolenie">{dict.topics.training}</option>
+          <option value="ine">{dict.topics.other}</option>
         </select>
       </label>
       <label>
-        Správa
+        {dict.message}
         <textarea
           name="message"
           required
-          placeholder="Stručne popíšte dopyt, termín alebo lokalitu…"
+          placeholder={dict.placeholder}
         />
       </label>
       <div className="contact-form__actions">
         <button type="submit" className="btn btn-primary">
-          Odoslať dopyt
+          {dict.submit}
         </button>
         <p className="contact-form__note">
-          Formulár otvorí e-mail na{' '}
-          <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>. Preferujete
-          telefonát?{' '}
+          {dict.noteBefore}{' '}
+          <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>.{' '}
+          {dict.notePhone}{' '}
           <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.
         </p>
       </div>
       {status === 'ready' && (
         <p className="contact-form__note" role="status">
-          Ak sa e-mail neotvoril, napíšte na{' '}
-          <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a> alebo
-          zavolajte na <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.
+          {dict.fallback}{' '}
+          <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a> /{' '}
+          <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.
         </p>
       )}
     </form>
