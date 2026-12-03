@@ -1,315 +1,334 @@
-'use client'
+import Image from 'next/image'
+import Link from 'next/link'
+import ContactForm from './components/ContactForm'
+import SiteHeader from './components/SiteHeader'
 
-import { useState, useEffect } from 'react'
-import confetti from 'canvas-confetti'
+const services = [
+  {
+    title: 'Ťahanie návesov – Mega aj Standard',
+    text: 'Vďaka nízkej svetlej výške podvozka (Mega / Low-deck) a výškovo nastaviteľnej točni sme plne flexibilní pre ťahanie veľkoobjemových Mega návesov (3 m) aj štandardných návesov.',
+  },
+  {
+    title: 'Ťahanie prívesov',
+    text: 'Vozidlo je vybavené zadným spájacím zariadením (ťažným závesom) na prepravu a preťahovanie prívesov.',
+  },
+  {
+    title: 'Medzinárodná a vnútroštátna doprava',
+    text: 'Spoľahlivá preprava paletového tovaru, zvitkov a priemyselných zásielok (FTL / dokládky) s online GPS sledovaním a presným dodržiavaním termínov.',
+  },
+]
 
-const STORAGE_WAGE = 'zastavma_hourly_wage'
-const STORAGE_SAVED = 'zastavma_total_saved'
+const fleet = [
+  {
+    label: 'Ťahač',
+    value:
+      'MAN TGX 18.520 Mega (Low-deck), Euro 6e, 382 kW / 520 k, automatizovaná 14-stupňová prevodovka MAN TipMatic 14',
+  },
+  {
+    label: 'Spájacie zariadenia',
+    value:
+      'Výškovo nastaviteľná točňa (kompatibilita pre Mega aj Standard návesy) a zadný ťažný záves',
+  },
+  {
+    label: 'Telematika a GPS',
+    value: 'Nepretržitý online monitoring polohy a správa vozidla cez systém MAN RIO',
+  },
+  {
+    label: 'Mýtny systém',
+    value: 'Európska palubná jednotka Eurowag EVA pre plynulé prejazdy v rámci EÚ',
+  },
+  {
+    label: 'Poistenie',
+    value:
+      'PZP, havarijné poistenie a poistenie zodpovednosti cestného dopravcu (CMR)',
+  },
+]
 
-function getSarkasmus(hours: number): string {
-  if (hours < 1) return 'To si zaslúžiš, kúp si to. Si lacný.';
-  if (hours < 7) return `To je skoro celý deň v robote. Fakt to potrebuješ?`;
-  if (hours < 11.9) return 'To je celý deň v robote. Fakt to potrebuješ?';
-  if (hours < 15.9) return 'Jeden a pol dňa v tej klietke za toto? Nerob to.';
-  if (hours < 39.9) return 'Dva celé dni života spláchnuté do záchoda. Si si istý?';
-  if (hours >= 40) return 'Celý pracovný týždeň za toto? Si sa zbláznil?';
-  return 'To je kus tvojej slobody. Radšej to zavri.'
-}
+const pillars = [
+  {
+    title: 'Praktický tréning a post-autoškolový výcvik',
+    text: 'Zdokonaľovacie a kondičné jazdy pre vodičov osobných automobilov, dodávok aj nákladných vozidiel. Zameriavame sa na defenzívnu jazdu, úspornú prevádzku (eco-driving), zvládanie krízových situácií a bezpečné cúvanie či manévrovanie v stiesnených podmienkach.',
+  },
+  {
+    title: 'Gurtňovanie, AETR a tachografy v praxi',
+    text: 'Odborné školenia a konzultácie zo skutočnej dopravnej praxe – pravidlá správneho upevňovania a rozloženia nákladu, dodržiavanie sociálnej legislatívy (Nariadenie 561/2006 / AETR, časy jazdy a odpočinku) a efektívne plánovanie trás.',
+  },
+  {
+    title: 'Asistenčná a komunikačná podpora v teréne',
+    text: 'Konzultačná a komunikačná asistencia pre vodičov na cestách v SR aj v zahraničí – pomoc pri riešení prevádzkových situácií na nakládkach, vykládkach a parkoviskách v EÚ.',
+  },
+  {
+    title: 'Vzdelávací obsah z reálnej premávky',
+    text: 'Tvorba inštruktážnych a analytických videozáznamov so zameraním na bezpečnosť, prevenciu nehôd a osvetu v cestnej doprave.',
+  },
+]
 
-function fireConfetti() {
-  const count = 120
-  const defaults = { origin: { y: 0.7 }, colors: ['#ffff00', '#ffeb3b', '#fff59d', '#fffde7'] }
-  function fire(particleRatio: number, opts: confetti.Options) {
-    confetti({ ...defaults, ...opts, particleCount: Math.floor(count * particleRatio) })
-  }
-  fire(0.25, { spread: 26, startVelocity: 55 })
-  fire(0.2, { spread: 60 })
-  fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 })
-  fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 })
-  fire(0.1, { spread: 120, startVelocity: 45 })
-}
-
-export default function ZastavmaPage() {
-  const [wage, setWage] = useState<string>('')
-  const [price, setPrice] = useState<string>('')
-  const [totalSaved, setTotalSaved] = useState<number>(0)
-  const [savedMessage, setSavedMessage] = useState(false)
-  const [showCalculator, setShowCalculator] = useState(false)
-  const [calcMzda, setCalcMzda] = useState<string>('')
-  const [calcHours, setCalcHours] = useState<string>('')
-  const [urciteMessage, setUrciteMessage] = useState(false)
-
-  useEffect(() => {
-    const w = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_WAGE) : null
-    const s = typeof window !== 'undefined' ? localStorage.getItem(STORAGE_SAVED) : null
-    if (w) setWage(w)
-    if (s) setTotalSaved(parseFloat(s) || 0)
-  }, [])
-
-  const wageNum = parseFloat(wage.replace(',', '.')) || 0
-  const priceNum = parseFloat(price.replace(',', '.')) || 0
-  const hours = wageNum > 0 ? priceNum / wageNum : 0
-  const hasResult = priceNum > 0 && wageNum > 0
-  const zeroWageCase = priceNum > 0 && wageNum === 0
-  const wageIs898 = Math.abs(wageNum - 8.98) < 0.01
-
-  const handleWageBlur = () => {
-    if (typeof window !== 'undefined' && wage.trim()) {
-      localStorage.setItem(STORAGE_WAGE, wage.trim())
-    }
-  }
-
-  const handleCalcSubmit = () => {
-    const m = parseFloat(calcMzda.replace(',', '.')) || 0
-    const h = parseFloat(calcHours.replace(',', '.')) || 0
-    if (m > 0 && h > 0) {
-      const hourly = m / h
-      setWage(hourly.toFixed(2))
-      if (typeof window !== 'undefined') {
-        localStorage.setItem(STORAGE_WAGE, String(hourly.toFixed(2)))
-      }
-      setShowCalculator(false)
-      setCalcMzda('')
-      setCalcHours('')
-    }
-  }
-
-  const handleSavedClick = () => {
-    if (!hasResult || priceNum <= 0) return
-    fireConfetti()
-    const newTotal = totalSaved + priceNum
-    setTotalSaved(newTotal)
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_SAVED, String(newTotal))
-    }
-    setSavedMessage(true)
-    setTimeout(() => setSavedMessage(false), 4000)
-  }
-
+export default function HomePage() {
   return (
-    <main style={styles.main}>
-      <h1 style={styles.title}>Zastav Ma!</h1>
+    <>
+      <SiteHeader />
 
-      <div style={styles.section}>
-        <label style={styles.label}>Približná čistá hodinová mzda</label>
-        <input
-          type="text"
-          inputMode="decimal"
-          placeholder="napr. 12"
-          value={wage}
-          onChange={(e) => setWage(e.target.value)}
-          onBlur={handleWageBlur}
-          style={styles.input}
-        />
-        <button
-          type="button"
-          onClick={() => setShowCalculator((v) => !v)}
-          style={styles.neviemBtn}
-        >
-          Neviem
-        </button>
-        {showCalculator && (
-          <div style={styles.calcBox}>
-            <label style={styles.label}>Čistá mzda (EUR)</label>
-            <input
-              type="text"
-              inputMode="decimal"
-              placeholder="napr. 1200"
-              value={calcMzda}
-              onChange={(e) => setCalcMzda(e.target.value)}
-              style={styles.input}
+      <main id="top">
+        <section className="hero" aria-label="Úvod">
+          <div className="hero__media">
+            <Image
+              src="/images/trucks/man-front-hero.jpg"
+              alt="Biely ťahač MAN TGX – pohľad spredu"
+              fill
+              priority
+              sizes="100vw"
             />
-            <label style={styles.label}>Počet odpracovaných hodín</label>
-            <input
-              type="text"
-              inputMode="decimal"
-              placeholder="napr. 160"
-              value={calcHours}
-              onChange={(e) => setCalcHours(e.target.value)}
-              style={styles.input}
-            />
-            <button type="button" onClick={handleCalcSubmit} style={styles.calcSubmitBtn}>
-              Vypočítaj
-            </button>
           </div>
-        )}
-      </div>
+          <div className="hero__shade" aria-hidden="true" />
+          <div className="hero__content">
+            <p className="section-label" style={{ color: 'rgba(242,243,245,0.72)' }}>
+              JaVasNaucim
+            </p>
+            <h1 className="hero__title">JA VÁS NAUČÍM</h1>
+            <p className="hero__lead">
+              Spoľahlivá medzinárodná a vnútroštátna kamiónová doprava. Reálne
+              skúsenosti z európskych ciest odovzdávame ďalej – tréningom,
+              školením a podporou vodičov.
+            </p>
+            <div className="hero__actions">
+              <a className="btn btn-primary" href="#kontakt">
+                Objednať prepravu
+              </a>
+              <a className="btn btn-ghost" href="#vzdelavanie">
+                Školenie
+              </a>
+            </div>
+          </div>
+        </section>
 
-      <div style={styles.section}>
-        <label style={styles.label}>Koľko stojí tá blbosť, čo si chceš kúpiť?</label>
-        <input
-          type="text"
-          inputMode="decimal"
-          placeholder="suma v EUR"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          style={styles.inputBig}
-        />
-      </div>
+        <section className="intro" aria-label="Predstavenie dopravy">
+          <div className="container intro__grid">
+            <div>
+              <span className="section-label">Doprava</span>
+              <div className="intro__modes" aria-label="Typy súprav">
+                <span>Mega</span>
+                <span>Standard</span>
+                <span>Prívesy</span>
+              </div>
+              <h2 className="section-title">
+                Univerzálna nákladná cestná doprava
+              </h2>
+            </div>
+            <p>
+              Zabezpečujeme celovozové prepravy (FTL), dokládky a profesionálne
+              ťahanie návesov aj prívesov pre špedície a výrobných partnerov v
+              rámci SR a celej EÚ. K dispozícii máme moderný Mega ťahač MAN TGX
+              18.520 Euro 6e s výškovo nastaviteľnou točňou a zadným ťažným
+              zariadením – bez obmedzenia zapriahneme Mega aj Standard návesy
+              či prívesy.
+            </p>
+          </div>
+        </section>
 
-      {(hasResult || zeroWageCase) && (
-        <>
-          <p style={styles.result}>
-            Tento nákup ťa stojí <span style={styles.hours}>{hasResult ? hours.toFixed(1) : '?'}</span> hodín v práci
-          </p>
-          {hasResult && <p style={styles.sarkasmus}>{getSarkasmus(hours)}</p>}
+        <section
+          id="dopravne-sluzby"
+          className="section services"
+          aria-labelledby="sluzby-title"
+        >
+          <div className="container">
+            <span className="section-label">Ponuka</span>
+            <h2 id="sluzby-title" className="section-title">
+              Dopravné služby
+            </h2>
+            <p className="section-lead">
+              Flexibilné ťahanie súprav a spoľahlivá preprava zásielok v SR aj
+              EÚ.
+            </p>
+            <div className="services__list">
+              {services.map((service, index) => (
+                <article className="service-row" key={service.title}>
+                  <span className="service-row__index">
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <h3>{service.title}</h3>
+                    <p>{service.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-          {zeroWageCase ? (
-            <>
+        <section
+          id="vozovy-park"
+          className="section fleet"
+          aria-labelledby="vozovy-park-title"
+        >
+          <div className="container">
+            <span className="section-label">Technika</span>
+            <h2 id="vozovy-park-title" className="section-title">
+              Vozový park
+            </h2>
+            <p className="section-lead">
+              MAN TGX 18.520 Mega s výbavou pre európsku prax – od točne po
+              telematiku.
+            </p>
+            <div className="fleet__layout">
+              <div className="fleet__photos">
+                <figure>
+                  <Image
+                    src="/images/trucks/man-side-wide.jpg"
+                    alt="MAN TGX 18.520 – bočný pohľad na kabínu"
+                    width={1800}
+                    height={1200}
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                  />
+                </figure>
+                <figure>
+                  <Image
+                    src="/images/trucks/cabin-interior.jpg"
+                    alt="Interiér kabíny ťahača"
+                    width={2000}
+                    height={2666}
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                  />
+                </figure>
+              </div>
+              <ul className="fleet__list">
+                {fleet.map((item) => (
+                  <li key={item.label}>
+                    <strong>{item.label}</strong>
+                    <span>{item.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="vzdelavanie"
+          className="section education"
+          aria-labelledby="vzdelavanie-title"
+        >
+          <div className="container">
+            <span className="section-label">Mentoring</span>
+            <h2 id="vzdelavanie-title" className="section-title">
+              Vzdelávanie a mentoring vodičov
+            </h2>
+            <p className="section-lead">
+              Reálne know-how z európskej dopravy – od prvých kilometrov po
+              profesionálnu prax.
+            </p>
+            <div className="pillars">
+              {pillars.map((pillar, index) => (
+                <article className="pillar" key={pillar.title}>
+                  <span className="pillar__num">0{index + 1}</span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="education__cta">
+              <a className="btn btn-primary" href="#kontakt">
+                Mám záujem o školenie
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="prepravny-poriadok"
+          className="section rules"
+          aria-labelledby="poriadok-title"
+        >
+          <div className="container">
+            <span className="section-label">Dokumenty</span>
+            <h2 id="poriadok-title" className="section-title">
+              Prepravný poriadok
+            </h2>
+            <div className="rules__box">
+              <p>
+                Dokument pripravujeme. Oficiálny prepravný poriadok bude
+                dostupný na stiahnutie po doplnení právnych podkladov.
+              </p>
               <button
                 type="button"
-                onClick={() => setUrciteMessage(true)}
-                style={styles.saveBtn}
+                className="btn btn-ghost"
+                disabled
+                aria-disabled="true"
               >
-                Určite?
+                Stiahnuť PDF
               </button>
-              {urciteMessage && (
-                <p style={styles.savedMessage}>
-                  Čo Štefi nevidí, to srdce nebolí
-                </p>
-              )}
-            </>
-          ) : (
-            <>
-              {wageIs898 ? (
-                <button type="button" style={styles.saveBtn}>
-                  NIKDA!
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleSavedClick}
-                  style={styles.saveBtn}
-                >
-                  UŠETRIL SOM TO!
-                </button>
-              )}
+              <span className="rules__note">
+                Zatiaľ bez súboru – odkaz doplníme. Viac na stránke{' '}
+                <Link href="/prepravny-poriadok">/prepravny-poriadok</Link>.
+              </span>
+            </div>
+          </div>
+        </section>
 
-              {savedMessage && (
-                <p style={styles.savedMessage}>
-                  Dobrá práca! Tvoje budúce ja ti ďakuje.
+        <section
+          id="kontakt"
+          className="section contact"
+          aria-labelledby="kontakt-title"
+        >
+          <div className="container">
+            <span className="section-label">Spojenie</span>
+            <h2 id="kontakt-title" className="section-title">
+              Kontakt
+            </h2>
+            <p className="section-lead">
+              Napíšte dopyt na prepravu alebo školenie. Kontaktné údaje
+              doplníme.
+            </p>
+            <div className="contact__layout">
+              <div>
+                <dl className="contact__meta">
+                  <div>
+                    <dt>Telefón</dt>
+                    <dd className="placeholder">[telefón]</dd>
+                  </div>
+                  <div>
+                    <dt>E-mail</dt>
+                    <dd className="placeholder">[e-mail]</dd>
+                  </div>
+                  <div>
+                    <dt>Adresa / sídlo</dt>
+                    <dd className="placeholder">[adresa / sídlo]</dd>
+                  </div>
+                  <div>
+                    <dt>IČO</dt>
+                    <dd className="placeholder">[IČO]</dd>
+                  </div>
+                </dl>
+                <p className="contact__hint">
+                  Údaje sú zámerne placeholder – doplní Martin pred ostrým
+                  spustením.
                 </p>
-              )}
+              </div>
+              <ContactForm />
+            </div>
+          </div>
+        </section>
+      </main>
 
-              {totalSaved > 0 && !savedMessage && (
-                <p style={styles.totalSaved}>
-                  Celkovo ušetrené: <span style={styles.accent}>{totalSaved.toFixed(2)} €</span>
-                </p>
-              )}
-            </>
-          )}
-        </>
-      )}
-    </main>
+      <footer className="site-footer">
+        <div className="container site-footer__inner">
+          <div className="site-footer__brand">
+            <Image
+              src="/images/brand/logo-mark.jpg"
+              alt=""
+              width={64}
+              height={64}
+            />
+            <div>
+              <strong>JA VÁS NAUČÍM</strong>
+              <span>JaVasNaucim · doprava a vzdelávanie</span>
+            </div>
+          </div>
+          <p className="site-footer__legal">
+            © {new Date().getFullYear()} JaVasNaucim · Obchodné a právne údaje
+            doplníme · Draft web
+          </p>
+        </div>
+      </footer>
+    </>
   )
-}
-
-const styles: Record<string, React.CSSProperties> = {
-  main: {
-    minHeight: '100vh',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '2rem',
-    gap: '2rem',
-  },
-  title: {
-    fontSize: 'clamp(1.5rem, 4vw, 2rem)',
-    color: '#ffff00',
-    letterSpacing: '0.05em',
-    marginBottom: '0.5rem',
-  },
-  section: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '0.5rem',
-    width: '100%',
-    maxWidth: '420px',
-  },
-  label: {
-    fontSize: '0.95rem',
-    color: 'rgba(255,255,255,0.85)',
-  },
-  input: {
-    width: '100%',
-    padding: '1rem 1.25rem',
-    fontSize: '1.25rem',
-    background: '#111',
-    border: '3px solid #333',
-    color: '#fff',
-    outline: 'none',
-  },
-  inputBig: {
-    width: '100%',
-    padding: '1.25rem 1.5rem',
-    fontSize: 'clamp(1.25rem, 3vw, 1.75rem)',
-    background: '#111',
-    border: '3px solid #333',
-    color: '#fff',
-    outline: 'none',
-  },
-  result: {
-    fontSize: 'clamp(1.5rem, 5vw, 2.5rem)',
-    textAlign: 'center',
-    lineHeight: 1.2,
-    marginTop: '1rem',
-  },
-  hours: {
-    color: '#ffff00',
-    fontSize: '1.15em',
-  },
-  sarkasmus: {
-    fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
-    color: 'rgba(255,255,255,0.9)',
-    fontStyle: 'italic',
-    textAlign: 'center',
-  },
-  saveBtn: {
-    marginTop: '1.5rem',
-    padding: '1.25rem 2.5rem',
-    fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
-    background: '#ffff00',
-    color: '#000',
-    border: 'none',
-    letterSpacing: '0.05em',
-  },
-  savedMessage: {
-    color: '#ffff00',
-    fontSize: '1.1rem',
-    fontWeight: 800,
-  },
-  totalSaved: {
-    fontSize: '1rem',
-    color: 'rgba(255,255,255,0.8)',
-  },
-  accent: {
-    color: '#ffff00',
-  },
-  neviemBtn: {
-    marginTop: '0.25rem',
-    padding: '0.5rem 1rem',
-    fontSize: '0.9rem',
-    background: 'transparent',
-    color: 'rgba(255,255,255,0.7)',
-    border: '2px solid #333',
-  },
-  calcBox: {
-    width: '100%',
-    marginTop: '1rem',
-    padding: '1rem',
-    border: '2px solid #333',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '0.5rem',
-  },
-  calcSubmitBtn: {
-    marginTop: '0.5rem',
-    padding: '0.75rem',
-    fontSize: '1rem',
-    background: '#ffff00',
-    color: '#000',
-    border: 'none',
-  },
 }
