@@ -333,10 +333,10 @@ export default function HomePage() {
         <div className="container site-footer__inner">
           <div className="site-footer__brand">
             <Image
-              src="/images/brand/logo-mark.jpg"
+              src="/images/brand/logo-nav.jpg"
               alt=""
-              width={64}
-              height={64}
+              width={512}
+              height={512}
             />
             <div>
               <strong>JA VÁS NAUČÍM s. r. o.</strong>
