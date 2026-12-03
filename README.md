@@ -18,5 +18,5 @@ npm run build
 ## Poznámky
 
 - UI je len v slovenčine.
-- Kontaktné údaje a prepravný poriadok sú placeholdery.
+- Oficiálne firemné údaje a prepravný poriadok (PDF) sú na webe.
 - Doména kamaráta príde neskôr; zatiaľ nahrádza kalkulačku Zastav Ma.
