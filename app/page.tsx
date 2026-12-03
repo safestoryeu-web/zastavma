@@ -84,7 +84,10 @@ export default function HomePage() {
             <p className="section-label" style={{ color: 'rgba(242,243,245,0.72)' }}>
               JaVasNaucim
             </p>
-            <h1 className="hero__title">JA VÁS NAUČÍM</h1>
+            <h1 className="hero__title">
+              <span>JA VÁS</span>
+              <span>NAUČÍM</span>
+            </h1>
             <p className="hero__lead">
               Spoľahlivá medzinárodná a vnútroštátna kamiónová doprava. Reálne
               skúsenosti z európskych ciest odovzdávame ďalej – tréningom,
