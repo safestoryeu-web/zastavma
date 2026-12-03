@@ -34,10 +34,10 @@ export default function SiteHeader() {
       <div className="container site-header__inner">
         <a className="brand-link" href="#top" onClick={() => setOpen(false)}>
           <Image
-            src="/images/brand/logo-mark.jpg"
+            src="/images/brand/logo-nav.jpg"
             alt=""
-            width={64}
-            height={64}
+            width={480}
+            height={578}
             priority
           />
           <span>JA VÁS NAUČÍM</span>
