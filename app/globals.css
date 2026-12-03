@@ -319,13 +319,13 @@ button {
 .hero__title {
   display: flex;
   flex-direction: column;
-  gap: 0.18em;
+  gap: 0.42em;
   max-width: 12ch;
   margin-bottom: 1.35rem;
   font-family: var(--font-display), sans-serif;
   font-size: clamp(3rem, 10vw, 6.5rem);
   font-weight: 700;
-  line-height: 0.98;
+  line-height: 1;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
@@ -333,6 +333,8 @@ button {
 
 .hero__title span {
   display: block;
+  line-height: 1;
+  padding-bottom: 0.06em; /* room for carons/acute on next line */
 }
 
 .hero__lead {
