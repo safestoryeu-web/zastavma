@@ -1,21 +1,22 @@
-# 🛑 Zastavma
+# JaVasNaucim (dočasne na zastavma.sk)
 
-**Zastavma** je brutálne úprimná kalkulačka, ktorá prepočíta cenu tvojich impulzívnych nákupov na hodiny života strávené v práci. 
+Draft landing stránky **JA VÁS NAUČÍM** – nákladná doprava a vzdelávanie vodičov.
 
-Cieľ je jednoduchý: **Zastaviť ťa skôr, než vyhodíš peniaze za hovadiny.**
+## Spustenie
 
-## 🛠 Ako to funguje?
-Väčšina ľudí vidí cenu v eurách. My vidíme cenu v slobode. 
-1. Zadáš svoju čistú mesačnú mzdu.
-2. Zadáš cenu produktu.
-3. Dostaneš facku realitou (prepočet na pracovné hodiny/dni/týždne).
+```bash
+npm install
+npm run dev
+```
 
-## 💀 Filozofia
-- **Žiadne cookies:** Nezaujímaš nás.
-- **Žiadne reklamy:** Máš ich dosť všade inde.
-- **Žiadny súcit:** Ak chceš niečo, čo ťa stojí týždeň v kancelárii, povieme ti, že si sa zbláznil.
+Build:
 
-## 🚀 Tech Stack
-- **Framework:** Next.js (App Router)
-- **Styling:** Tailwind CSS (Brutalist Design)
-- **Deployment:** Vercel
+```bash
+npm run build
+```
+
+## Poznámky
+
+- UI je len v slovenčine.
+- Kontaktné údaje a prepravný poriadok sú placeholdery.
+- Doména kamaráta príde neskôr; zatiaľ nahrádza kalkulačku Zastav Ma.
