@@ -81,9 +81,6 @@ export default function HomePage() {
           </div>
           <div className="hero__shade" aria-hidden="true" />
           <div className="hero__content">
-            <p className="section-label" style={{ color: 'rgba(242,243,245,0.72)' }}>
-              JaVasNaucim
-            </p>
             <h1 className="hero__title">
               <span>JA VÁS</span>
               <span>NAUČÍM</span>
