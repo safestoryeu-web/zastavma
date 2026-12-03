@@ -194,12 +194,11 @@ button {
 }
 
 .brand-link img {
-  width: auto;
-  height: 3.25rem;
-  max-width: 2.7rem;
+  width: 2.75rem;
+  height: 2.75rem;
   object-fit: contain;
-  object-position: center;
-  padding: 0.18rem 0.22rem;
+  object-position: center center;
+  padding: 0.2rem;
   border-radius: 0.4rem;
   /* Light plate: dark mascot + white wings stay readable on dark header */
   background: #f4f5f7;

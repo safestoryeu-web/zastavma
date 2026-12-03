@@ -36,8 +36,8 @@ export default function SiteHeader() {
           <Image
             src="/images/brand/logo-nav.jpg"
             alt=""
-            width={480}
-            height={578}
+            width={512}
+            height={512}
             priority
           />
           <span>JA VÁS NAUČÍM</span>
