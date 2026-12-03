@@ -2,7 +2,9 @@
 
 import { FormEvent, useState } from 'react'
 
-const PLACEHOLDER_EMAIL = '[e-mail]'
+const COMPANY_EMAIL = 'javasnaucim@gmail.com'
+const PHONE_DISPLAY = '+421 948 961 793'
+const PHONE_HREF = 'tel:+421948961793'
 
 export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'ready'>('idle')
@@ -28,8 +30,7 @@ export default function ContactForm() {
       ].join('\n')
     )
 
-    // Placeholder recipient until Martin poskytne reálny e-mail.
-    window.location.href = `mailto:${PLACEHOLDER_EMAIL}?subject=${subject}&body=${body}`
+    window.location.href = `mailto:${COMPANY_EMAIL}?subject=${subject}&body=${body}`
     setStatus('ready')
   }
 
@@ -64,14 +65,17 @@ export default function ContactForm() {
           Odoslať dopyt
         </button>
         <p className="contact-form__note">
-          Formulár otvorí e-mailového klienta na adresu {PLACEHOLDER_EMAIL}.
-          Kontaktné údaje doplníme.
+          Formulár otvorí e-mail na{' '}
+          <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a>. Preferujete
+          telefonát?{' '}
+          <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.
         </p>
       </div>
       {status === 'ready' && (
         <p className="contact-form__note" role="status">
-          Ak sa e-mail neotvoril, skopírujte správu a odošlite ju neskôr na
-          doplnený kontakt.
+          Ak sa e-mail neotvoril, napíšte na{' '}
+          <a href={`mailto:${COMPANY_EMAIL}`}>{COMPANY_EMAIL}</a> alebo
+          zavolajte na <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>.
         </p>
       )}
     </form>

@@ -3,7 +3,8 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Prepravný poriadok | JA VÁS NAUČÍM',
-  description: 'Prepravný poriadok JaVasNaucim – dokument pripravujeme.',
+  description:
+    'Oficiálny prepravný poriadok spoločnosti JA VÁS NAUČÍM s. r. o. – dokument na stiahnutie.',
 }
 
 export default function PrepravnyPoriadokPage() {
@@ -17,19 +18,19 @@ export default function PrepravnyPoriadokPage() {
         <h1 className="section-title">Prepravný poriadok</h1>
         <div className="rules__box">
           <p>
-            Dokument pripravujeme. Oficiálny prepravný poriadok bude zverejnený
-            po doplnení právnych podkladov.
+            Oficiálny prepravný poriadok spoločnosti JA VÁS NAUČÍM s. r. o. je
+            zverejnený vo formáte PDF.
           </p>
-          <button
-            type="button"
+          <a
             className="btn btn-ghost"
-            disabled
-            aria-disabled="true"
+            href="/docs/prepravny-poriadok.pdf"
+            download
           >
             Stiahnuť PDF
-          </button>
+          </a>
           <span className="rules__note">
-            Placeholder stránka – súbor a text doplníme neskôr.
+            JA VÁS NAUČÍM s. r. o. · IČO 57904499 · Sládkovičova 1965/7, 093 02
+            Hencovce
           </span>
         </div>
       </div>

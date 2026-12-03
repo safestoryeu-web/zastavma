@@ -248,19 +248,18 @@ export default function HomePage() {
             </h2>
             <div className="rules__box">
               <p>
-                Dokument pripravujeme. Oficiálny prepravný poriadok bude
-                dostupný na stiahnutie po doplnení právnych podkladov.
+                Oficiálny prepravný poriadok spoločnosti JA VÁS NAUČÍM s. r. o.
+                je dostupný na stiahnutie vo formáte PDF.
               </p>
-              <button
-                type="button"
+              <a
                 className="btn btn-ghost"
-                disabled
-                aria-disabled="true"
+                href="/docs/prepravny-poriadok.pdf"
+                download
               >
                 Stiahnuť PDF
-              </button>
+              </a>
               <span className="rules__note">
-                Zatiaľ bez súboru – odkaz doplníme. Viac na stránke{' '}
+                Viac informácií na stránke{' '}
                 <Link href="/prepravny-poriadok">/prepravny-poriadok</Link>.
               </span>
             </div>
@@ -278,33 +277,51 @@ export default function HomePage() {
               Kontakt
             </h2>
             <p className="section-lead">
-              Napíšte dopyt na prepravu alebo školenie. Kontaktné údaje
-              doplníme.
+              Napíšte dopyt na prepravu alebo školenie – obe oblasti riešime
+              rovnako radi.
             </p>
             <div className="contact__layout">
               <div>
                 <dl className="contact__meta">
                   <div>
+                    <dt>Firma</dt>
+                    <dd>JA VÁS NAUČÍM s. r. o.</dd>
+                  </div>
+                  <div>
+                    <dt>Konateľka</dt>
+                    <dd>Simona Haňova</dd>
+                  </div>
+                  <div>
                     <dt>Telefón</dt>
-                    <dd className="placeholder">[telefón]</dd>
+                    <dd>
+                      <a href="tel:+421948961793">+421 948 961 793</a>
+                    </dd>
                   </div>
                   <div>
                     <dt>E-mail</dt>
-                    <dd className="placeholder">[e-mail]</dd>
+                    <dd>
+                      <a href="mailto:javasnaucim@gmail.com">
+                        javasnaucim@gmail.com
+                      </a>
+                    </dd>
                   </div>
                   <div>
-                    <dt>Adresa / sídlo</dt>
-                    <dd className="placeholder">[adresa / sídlo]</dd>
+                    <dt>Sídlo</dt>
+                    <dd>Sládkovičova 1965/7, 093 02 Hencovce</dd>
                   </div>
                   <div>
                     <dt>IČO</dt>
-                    <dd className="placeholder">[IČO]</dd>
+                    <dd>57904499</dd>
+                  </div>
+                  <div>
+                    <dt>DIČ</dt>
+                    <dd>2123402886</dd>
+                  </div>
+                  <div>
+                    <dt>IČ DPH</dt>
+                    <dd>SK2123402886</dd>
                   </div>
                 </dl>
-                <p className="contact__hint">
-                  Údaje sú zámerne placeholder – doplní Martin pred ostrým
-                  spustením.
-                </p>
               </div>
               <ContactForm />
             </div>
@@ -322,13 +339,15 @@ export default function HomePage() {
               height={64}
             />
             <div>
-              <strong>JA VÁS NAUČÍM</strong>
+              <strong>JA VÁS NAUČÍM s. r. o.</strong>
               <span>JaVasNaucim · doprava a vzdelávanie</span>
             </div>
           </div>
           <p className="site-footer__legal">
-            © {new Date().getFullYear()} JaVasNaucim · Obchodné a právne údaje
-            doplníme · Draft web
+            © {new Date().getFullYear()} JA VÁS NAUČÍM s. r. o. · IČO 57904499 ·
+            DIČ 2123402886 · IČ DPH SK2123402886 ·{' '}
+            <a href="mailto:javasnaucim@gmail.com">javasnaucim@gmail.com</a> ·
+            Sládkovičova 1965/7, 093 02 Hencovce
           </p>
         </div>
       </footer>
